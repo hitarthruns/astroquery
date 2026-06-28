@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+pymupdf
+python-docx
+pandas<2.0.0
+sentence-transformers
+supabase
+groq
+python-dotenv
+python-multipart
+numpy<2.0.0

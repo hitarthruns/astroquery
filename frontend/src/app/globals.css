@@ -1,0 +1,232 @@
+/* 
+  NASA RAG - Premium Cosmic Theme (Vanilla CSS)
+  Incorporating "frontend-design" & "ui-ux-pro-max" design principles.
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Colors */
+  --bg-deep-space: #02040a;
+  --bg-nebula-glow: radial-gradient(circle at 80% 20%, rgba(6, 182, 212, 0.08) 0%, rgba(2, 4, 10, 0) 50%),
+                    radial-gradient(circle at 20% 80%, rgba(139, 92, 246, 0.06) 0%, rgba(2, 4, 10, 0) 50%);
+  --panel-bg: rgba(6, 8, 16, 0.78);
+  --panel-border: rgba(255, 255, 255, 0.1);
+  --panel-border-hover: rgba(6, 182, 212, 0.35);
+  
+  --accent-cyan: #06b6d4;
+  --accent-cyan-glow: rgba(6, 182, 212, 0.35);
+  --accent-violet: #8b5cf6;
+  --accent-violet-glow: rgba(139, 92, 246, 0.3);
+  
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #475569;
+  
+  --success: #10b981;
+  --error: #f43f5e;
+  --warning: #f59e0b;
+  
+  /* Fonts */
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Outfit', sans-serif;
+  
+  /* Layout */
+  --sidebar-width: 340px;
+  --border-radius: 14px;
+  --transition-speed: 0.25s;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-deep-space);
+  background-image: linear-gradient(to bottom, rgba(2, 4, 10, 0.5), rgba(2, 4, 10, 0.85)), url('/space-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+}
+
+/* ==========================================================================
+   Ambient Space Background (Starfield & Rotating Moon)
+   ========================================================================== */
+
+/* Seamless background stars */
+.starfield {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-image: 
+    radial-gradient(1px 1px at 25px 35px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(1.5px 1.5px at 60px 80px, rgba(255,255,255,0.9), rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 120px 40px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 170px 140px, rgba(6, 182, 212, 0.4), rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 240px 90px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(1.5px 1.5px at 310px 220px, rgba(139, 92, 246, 0.5), rgba(0,0,0,0));
+  background-repeat: repeat;
+  background-size: 350px 350px;
+  opacity: 0.3;
+}
+
+/* Floating Moon Container */
+.celestial-container {
+  position: fixed;
+  top: 8%;
+  right: -80px;
+  width: 440px;
+  height: 440px;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.4;
+  filter: drop-shadow(0 0 60px rgba(6, 182, 212, 0.12));
+  animation: float-celestial 15s ease-in-out infinite;
+}
+
+@keyframes float-celestial {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(0.8deg); }
+}
+
+.moon-sphere {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: #0c1020;
+}
+
+/* Infinite rotation of craters */
+.moon-texture {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 100%;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'><rect width='400' height='400' fill='%230f1428'/><circle cx='80' cy='120' r='24' fill='%2305070e' opacity='0.55'/><circle cx='77' cy='117' r='24' fill='%231e293b' opacity='0.2'/><circle cx='290' cy='170' r='38' fill='%2305070e' opacity='0.55'/><circle cx='285' cy='165' r='38' fill='%231e293b' opacity='0.2'/><circle cx='180' cy='300' r='20' fill='%2305070e' opacity='0.55'/><circle cx='177' cy='297' r='20' fill='%231e293b' opacity='0.2'/><circle cx='340' cy='320' r='18' fill='%2305070e' opacity='0.55'/><circle cx='337' cy='317' r='18' fill='%231e293b' opacity='0.2'/><circle cx='50' cy='340' r='12' fill='%2305070e' opacity='0.55'/><circle cx='48' cy='338' r='12' fill='%231e293b' opacity='0.2'/><circle cx='210' cy='70' r='16' fill='%2305070e' opacity='0.55'/><circle cx='208' cy='68' r='16' fill='%231e293b' opacity='0.2'/></svg>");
+  background-repeat: repeat-x;
+  background-size: 50% 100%;
+  animation: rotate-surface 45s linear infinite;
+}
+
+@keyframes rotate-surface {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* 3D Crescent Lighting Shading overlay */
+.moon-shading {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.05) 0%, rgba(2, 4, 10, 0.75) 60%, rgba(2, 4, 10, 0.98) 100%);
+  box-shadow: inset -20px -20px 50px rgba(0, 0, 0, 0.95),
+              inset 15px 15px 35px rgba(255, 255, 255, 0.04),
+              0 0 40px rgba(6, 182, 212, 0.08);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Typography & Elements
+   ========================================================================== */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.15);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-cyan);
+}
+
+/* Glassmorphism Panel base */
+.glass-panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: var(--border-radius);
+  transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.glass-panel:hover {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Premium Telemetry Button */
+.telemetry-btn {
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-violet));
+  color: #ffffff;
+  border: none;
+  font-family: var(--font-display);
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 14px rgba(6, 182, 212, 0.2);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.telemetry-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(6, 182, 212, 0.35);
+}
+
+.telemetry-btn:active {
+  transform: translateY(1px);
+}
+
+.telemetry-btn:disabled {
+  background: var(--text-muted);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+  opacity: 0.5;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
